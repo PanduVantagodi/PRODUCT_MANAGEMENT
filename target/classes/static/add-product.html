@@ -1,0 +1,1279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>StockPilot | Add Product</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap');
+
+:root {
+    --navy: #101b2d;
+    --navy-light: #1b2b42;
+    --teal: #12a997;
+    --teal-light: #e5f8f5;
+    --bg: #f7f9fc;
+    --text: #19263a;
+    --muted: #8491a5;
+    --border: #e5eaf0;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+}
+
+.layout {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* SIDEBAR */
+
+.sidebar {
+    width: 285px;
+    background: var(--navy);
+    color: white;
+    padding: 28px 18px;
+    position: fixed;
+    top: 0;
+    bottom: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 0 8px;
+    margin-bottom: 36px;
+}
+
+.brand-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    background: #123b42;
+    color: #35d9c7;
+    border: 1px solid #35d9c755;
+    display: grid;
+    place-items: center;
+    font-size: 24px;
+}
+
+.brand h2 {
+    font-size: 23px;
+    margin: 0;
+    font-weight: 800;
+}
+
+.nav {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.nav a {
+    text-decoration: none;
+    color: #9eafc5;
+    padding: 16px;
+    border-radius: 10px;
+    display: flex;
+    gap: 14px;
+    align-items: center;
+    font-weight: 600;
+    transition: .2s;
+}
+
+.nav a i {
+    font-size: 20px;
+}
+
+.nav a:hover,
+.nav a.active {
+    background: #202e43;
+    color: white;
+    border: 1px solid #ffffff20;
+}
+
+.nav a.active i {
+    color: #35d9c7;
+}
+
+.profile {
+    margin-top: auto;
+    border-top: 1px solid #ffffff17;
+    padding: 25px 8px 5px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.avatar {
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    background: #34485f;
+    display: grid;
+    place-items: center;
+    font-weight: 800;
+}
+
+.profile strong {
+    display: block;
+}
+
+.profile small {
+    color: #9eafc5;
+}
+
+/* MAIN */
+
+.main {
+    margin-left: 285px;
+    width: calc(100% - 285px);
+    padding: 30px 45px;
+}
+
+.page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+    gap: 15px;
+}
+
+.page-header h1 {
+    font-size: 34px;
+    font-weight: 800;
+    margin: 0 0 5px;
+}
+
+.page-header p {
+    margin: 0;
+    color: var(--muted);
+}
+
+.btn {
+    padding: 12px 18px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    font-family: inherit;
+    font-weight: 700;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.btn-light {
+    background: white;
+    color: var(--text);
+}
+
+.btn-primary {
+    background: var(--teal);
+    color: white;
+    border-color: var(--teal);
+}
+
+.btn-primary:hover {
+    background: #078d7d;
+}
+
+.btn:disabled {
+    opacity: .6;
+    cursor: not-allowed;
+}
+
+/* CONTENT GRID */
+
+.content-grid {
+    display: grid;
+    grid-template-columns: 1.55fr 1fr;
+    gap: 25px;
+    align-items: start;
+}
+
+.card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 26px;
+    box-shadow: 0 3px 12px #14243a08;
+}
+
+.card-heading {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding-bottom: 22px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 22px;
+}
+
+.heading-icon {
+    width: 50px;
+    height: 50px;
+    border-radius: 12px;
+    background: var(--teal-light);
+    border: 1px solid #b9eee5;
+    color: var(--teal);
+    display: grid;
+    place-items: center;
+    font-size: 23px;
+}
+
+.card-heading h2 {
+    margin: 0 0 4px;
+    font-size: 21px;
+}
+
+.card-heading p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 14px;
+}
+
+/* FORM */
+
+.form-group {
+    margin-bottom: 21px;
+}
+
+.form-group label {
+    display: block;
+    font-weight: 700;
+    margin-bottom: 9px;
+}
+
+.required {
+    color: #dc3545;
+}
+
+.form-control {
+    width: 100%;
+    height: 51px;
+    padding: 0 14px;
+    border: 1px solid #d8dee7;
+    border-radius: 7px;
+    background: white;
+    font-family: inherit;
+    font-size: 15px;
+    outline: none;
+    color: var(--text);
+}
+
+.form-control:focus {
+    border-color: var(--teal);
+    box-shadow: 0 0 0 3px #12a99718;
+}
+
+.form-control:disabled {
+    background: #f3f8f7;
+    color: #087f73;
+}
+
+.input-group {
+    display: flex;
+}
+
+.input-group .form-control {
+    border-radius: 0 7px 7px 0;
+}
+
+.input-icon {
+    width: 48px;
+    min-width: 48px;
+    height: 51px;
+    display: grid;
+    place-items: center;
+    border: 1px solid #d8dee7;
+    background: #f8fafc;
+    color: #65758a;
+    border-radius: 7px 0 0 7px;
+}
+
+.input-addon {
+    padding: 0 14px;
+    display: grid;
+    place-items: center;
+    background: #f8fafc;
+    border: 1px solid #d8dee7;
+    border-left: 0;
+    border-radius: 0 7px 7px 0;
+    color: #65758a;
+}
+
+.input-group .input-addon + .form-control {
+    border-radius: 0;
+}
+
+.help-text {
+    color: var(--muted);
+    font-size: 12px;
+    margin-top: 7px;
+    display: block;
+}
+
+.two-columns {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 17px;
+}
+
+.form-footer {
+    border-top: 1px solid var(--border);
+    padding-top: 20px;
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+}
+
+.btn-clear {
+    background: white;
+    border: 1px solid var(--border);
+    color: var(--text);
+}
+
+.btn-save {
+    min-width: 185px;
+    justify-content: center;
+}
+
+/* RIGHT PANEL */
+
+.right-column {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.preview-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.preview-heading h2 {
+    font-size: 20px;
+    margin: 0;
+}
+
+.category-label {
+    background: #e9faf5;
+    color: #078b77;
+    border-radius: 25px;
+    padding: 8px 13px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.preview-product {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 18px;
+    background: #fafbfd;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    margin-bottom: 17px;
+}
+
+.preview-icon {
+    width: 48px;
+    height: 48px;
+    background: var(--teal);
+    color: white;
+    border-radius: 10px;
+    display: grid;
+    place-items: center;
+    font-weight: 800;
+    font-size: 19px;
+}
+
+.preview-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.preview-info strong {
+    display: block;
+    overflow-wrap: anywhere;
+}
+
+.preview-info small {
+    display: block;
+    color: var(--muted);
+    margin-top: 3px;
+}
+
+.stock-status {
+    border-radius: 20px;
+    padding: 8px 12px;
+    background: #fde9e9;
+    color: #c52e35;
+    font-size: 12px;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+.stock-status.in-stock {
+    background: #e5f8ee;
+    color: #13834d;
+}
+
+.stock-status.low-stock {
+    background: #fff4dc;
+    color: #a66c05;
+}
+
+.stock-value {
+    border: 1px dashed #d4dce5;
+    background: #fafbfd;
+    padding: 17px;
+    border-radius: 11px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+}
+
+.stock-value small {
+    display: block;
+    color: var(--muted);
+    font-weight: 600;
+    margin-bottom: 5px;
+}
+
+.stock-value strong {
+    font-size: 21px;
+}
+
+.rules h2 {
+    font-size: 20px;
+    margin: 0 0 17px;
+}
+
+.rule {
+    display: flex;
+    gap: 10px;
+    color: #68778a;
+    font-size: 14px;
+    line-height: 1.5;
+    margin-bottom: 12px;
+}
+
+.rule i {
+    color: #198754;
+    font-size: 16px;
+}
+
+/* ALERT */
+
+.alert {
+    display: none;
+    padding: 13px 15px;
+    margin-bottom: 18px;
+    border-radius: 8px;
+    font-size: 14px;
+}
+
+.alert-success {
+    background: #e7f8ee;
+    color: #146c43;
+    border: 1px solid #b8e5c9;
+}
+
+.alert-error {
+    background: #fdecec;
+    color: #b02a37;
+    border: 1px solid #f1c1c5;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:1100px) {
+    .content-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .main {
+        padding: 25px;
+    }
+}
+
+@media(max-width:700px) {
+    .sidebar {
+        width: 75px;
+        padding: 20px 8px;
+    }
+
+    .brand {
+        justify-content: center;
+        padding: 0;
+    }
+
+    .brand h2,
+    .nav span,
+    .profile-info {
+        display: none;
+    }
+
+    .nav a {
+        justify-content: center;
+        padding: 15px 5px;
+    }
+
+    .profile {
+        justify-content: center;
+    }
+
+    .main {
+        margin-left: 75px;
+        width: calc(100% - 75px);
+        padding: 20px 13px;
+    }
+
+    .page-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .page-header h1 {
+        font-size: 27px;
+    }
+
+    .card {
+        padding: 17px;
+    }
+
+    .two-columns {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+    .preview-product {
+        flex-wrap: wrap;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="layout">
+
+<!-- SIDEBAR -->
+
+<aside class="sidebar">
+
+    <div class="brand">
+        <div class="brand-icon">
+            <i class="bi bi-box-seam"></i>
+        </div>
+        <h2>StockPilot</h2>
+    </div>
+
+    <nav class="nav">
+
+        <a href="/index.html">
+            <i class="bi bi-grid"></i>
+            <span>Dashboard</span>
+        </a>
+
+        <a href="/product-inventory.html">
+            <i class="bi bi-eye"></i>
+            <span>View products</span>
+        </a>
+
+        <a href="/add-product.html" class="active">
+            <i class="bi bi-plus-circle"></i>
+            <span>Add product</span>
+        </a>
+
+        <a href="/index.html#inventorySection">
+            <i class="bi bi-pencil-square"></i>
+            <span>Update product</span>
+        </a>
+
+        <a href="/product-inventory.html">
+            <i class="bi bi-boxes"></i>
+            <span>Product inventory</span>
+        </a>
+
+        <a href="/index.html#inventorySection">
+            <i class="bi bi-trash"></i>
+            <span>Delete products</span>
+        </a>
+
+    </nav>
+
+    <div class="profile">
+        <div class="avatar">P</div>
+        <div class="profile-info">
+            <strong>Pandu</strong>
+            <small>Inventory manager</small>
+        </div>
+    </div>
+
+</aside>
+
+
+<!-- MAIN CONTENT -->
+
+<main class="main">
+
+    <header class="page-header">
+
+        <div>
+            <h1>Add product</h1>
+            <p>Create a new product entry in your catalogue.</p>
+        </div>
+
+        <a href="/product-inventory.html" class="btn btn-light">
+            <i class="bi bi-eye"></i>
+            View catalogue
+        </a>
+
+    </header>
+
+
+    <div class="content-grid">
+
+        <!-- PRODUCT FORM -->
+
+        <section class="card">
+
+            <div class="card-heading">
+
+                <div class="heading-icon">
+                    <i class="bi bi-plus-lg"></i>
+                </div>
+
+                <div>
+                    <h2>New Product Details</h2>
+                    <p>Fill in accurate pricing and stock levels</p>
+                </div>
+
+            </div>
+
+
+            <div id="successMessage" class="alert alert-success"></div>
+            <div id="errorMessage" class="alert alert-error"></div>
+
+
+            <form id="productForm">
+
+                <!-- PRODUCT ID -->
+
+                <div class="form-group">
+
+                    <label for="productId">
+                        Product ID
+                    </label>
+
+                    <div class="input-group">
+
+                        <span class="input-icon">
+                            <i class="bi bi-upc-scan"></i>
+                        </span>
+
+                        <input
+                            type="text"
+                            id="productId"
+                            class="form-control"
+                            value="Generated automatically after saving"
+                            readonly>
+
+                    </div>
+
+                    <small class="help-text">
+                        Product ID is automatically generated by MySQL.
+                    </small>
+
+                </div>
+
+
+                <!-- PRODUCT NAME -->
+
+                <div class="form-group">
+
+                    <label for="productName">
+                        Product Name <span class="required">*</span>
+                    </label>
+
+                    <div class="input-group">
+
+                        <span class="input-icon">
+                            <i class="bi bi-tag"></i>
+                        </span>
+
+                        <input
+                            type="text"
+                            id="productName"
+                            class="form-control"
+                            placeholder="e.g. Wireless Mouse"
+                            required
+                            pattern="[A-Za-z ]+"
+                            title="Only letters and spaces are allowed">
+
+                    </div>
+
+                    <small class="help-text">
+                        Letters and spaces only (numbers are not allowed).
+                    </small>
+
+                </div>
+
+
+                <!-- CATEGORY -->
+
+                <div class="form-group">
+
+                    <label for="productCategory">
+                        Category <span class="required">*</span>
+                    </label>
+
+                    <div class="input-group">
+
+                        <span class="input-icon">
+                            <i class="bi bi-grid"></i>
+                        </span>
+
+                        <select
+                            id="productCategory"
+                            class="form-control"
+                            required>
+
+                            <option value="">Select Category</option>
+                            <option>Grocery</option>
+                            <option>Fruits & Vegetables</option>
+                            <option>Personal Care</option>
+                            <option>Household Cleaning</option>
+                            <option>Electronics</option>
+                            <option>Clothing</option>
+                            <option>Kitchen Items</option>
+                            <option>Stationery</option>
+                            <option>Health & Hygiene</option>
+                            <option>Snacks & Beverages</option>
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+
+                <!-- PRICE AND QUANTITY -->
+
+                <div class="two-columns">
+
+                    <div class="form-group">
+
+                        <label for="productPrice">
+                            Unit Price <span class="required">*</span>
+                        </label>
+
+                        <div class="input-group">
+
+                            <span class="input-icon">₹</span>
+
+                            <input
+                                type="number"
+                                id="productPrice"
+                                class="form-control"
+                                placeholder="0.00"
+                                min="0"
+                                step="0.01"
+                                required>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <label for="productQuantity">
+                            Stock Quantity <span class="required">*</span>
+                        </label>
+
+                        <div class="input-group">
+
+                            <input
+                                type="number"
+                                id="productQuantity"
+                                class="form-control"
+                                placeholder="0"
+                                min="0"
+                                step="1"
+                                required>
+
+                            <span class="input-addon">units</span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- BUTTONS -->
+
+                <div class="form-footer">
+
+                    <button
+                        type="reset"
+                        class="btn btn-clear"
+                        id="clearBtn">
+                        Clear
+                    </button>
+
+                    <button
+                        type="submit"
+                        class="btn btn-primary btn-save"
+                        id="saveBtn">
+
+                        <i class="bi bi-check2-circle"></i>
+                        Save product
+
+                    </button>
+
+                </div>
+
+            </form>
+
+        </section>
+
+
+        <!-- RIGHT COLUMN -->
+
+        <div class="right-column">
+
+            <!-- LIVE PREVIEW -->
+
+            <section class="card">
+
+                <div class="preview-heading">
+
+                    <h2>Live Catalogue Preview</h2>
+
+                    <span class="category-label" id="previewCategory">
+                        Uncategorized
+                    </span>
+
+                </div>
+
+
+                <div class="preview-product">
+
+                    <div class="preview-icon" id="previewInitial">
+                        P
+                    </div>
+
+                    <div class="preview-info">
+
+                        <strong id="previewName">Product Name</strong>
+
+                        <small>
+                            <span id="previewPrice">₹0.00</span>
+                            •
+                            <span id="previewQuantity">0</span> units
+                        </small>
+
+                    </div>
+
+                    <span class="stock-status" id="previewStatus">
+                        Out of stock
+                    </span>
+
+                </div>
+
+
+                <div class="stock-value">
+
+                    <div>
+                        <small>Estimated Stock Value</small>
+                        <strong id="previewValue">₹0.00</strong>
+                    </div>
+
+                    <div style="text-align:right">
+                        <small>Stock Status</small>
+                        <span class="stock-status" id="previewStatus2">
+                            Out of stock
+                        </span>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- ENTRY RULES -->
+
+            <section class="card rules">
+
+                <h2>Entry Rules</h2>
+
+                <div class="rule">
+                    <i class="bi bi-check-circle-fill"></i>
+                    <span>Product names accept letters and spaces only.</span>
+                </div>
+
+                <div class="rule">
+                    <i class="bi bi-check-circle-fill"></i>
+                    <span>Items with <strong>10 units or fewer</strong> are flagged as Low stock.</span>
+                </div>
+
+                <div class="rule">
+                    <i class="bi bi-check-circle-fill"></i>
+                    <span>Saved items immediately update your product database.</span>
+                </div>
+
+                <div class="rule">
+                    <i class="bi bi-check-circle-fill"></i>
+                    <span>Product IDs are generated automatically by MySQL.</span>
+                </div>
+
+            </section>
+
+        </div>
+
+    </div>
+
+</main>
+
+</div>
+
+
+<script>
+
+const API = "/api/v1/products";
+
+const form = document.getElementById("productForm");
+
+const productId = document.getElementById("productId");
+const productName = document.getElementById("productName");
+const productCategory = document.getElementById("productCategory");
+const productPrice = document.getElementById("productPrice");
+const productQuantity = document.getElementById("productQuantity");
+
+const saveBtn = document.getElementById("saveBtn");
+
+const successMessage = document.getElementById("successMessage");
+const errorMessage = document.getElementById("errorMessage");
+
+
+/* CURRENCY FORMAT */
+
+function money(value) {
+
+    return "₹" + Number(value || 0).toLocaleString("en-IN", {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+    });
+
+}
+
+
+/* STOCK STATUS */
+
+function getStockStatus(quantity) {
+
+    if (quantity <= 0) {
+        return {
+            text: "Out of stock",
+            className: ""
+        };
+    }
+
+    if (quantity <= 10) {
+        return {
+            text: "Low stock",
+            className: "low-stock"
+        };
+    }
+
+    return {
+        text: "In stock",
+        className: "in-stock"
+    };
+
+}
+
+
+/* LIVE PREVIEW */
+
+function updatePreview() {
+
+    const name = productName.value.trim() || "Product Name";
+
+    const category = productCategory.value || "Uncategorized";
+
+    const price = Number(productPrice.value || 0);
+
+    const quantity = Number(productQuantity.value || 0);
+
+    const value = price * quantity;
+
+    const status = getStockStatus(quantity);
+
+    document.getElementById("previewName").textContent = name;
+
+    document.getElementById("previewInitial").textContent =
+        name.charAt(0).toUpperCase();
+
+    document.getElementById("previewCategory").textContent = category;
+
+    document.getElementById("previewPrice").textContent = money(price);
+
+    document.getElementById("previewQuantity").textContent = quantity;
+
+    document.getElementById("previewValue").textContent = money(value);
+
+    const status1 = document.getElementById("previewStatus");
+
+    const status2 = document.getElementById("previewStatus2");
+
+    status1.textContent = status.text;
+    status2.textContent = status.text;
+
+    status1.className = "stock-status " + status.className;
+
+    status2.className = "stock-status " + status.className;
+
+}
+
+
+/* LISTEN FOR INPUT CHANGES */
+
+[
+    productName,
+    productCategory,
+    productPrice,
+    productQuantity
+].forEach(function(input) {
+
+    input.addEventListener("input", updatePreview);
+
+    input.addEventListener("change", updatePreview);
+
+});
+
+
+/* SHOW MESSAGE */
+
+function showMessage(type, message) {
+
+    successMessage.style.display = "none";
+    errorMessage.style.display = "none";
+
+    if (type === "success") {
+
+        successMessage.textContent = message;
+        successMessage.style.display = "block";
+
+    } else {
+
+        errorMessage.textContent = message;
+        errorMessage.style.display = "block";
+
+    }
+
+}
+
+
+/* SAVE PRODUCT */
+
+form.addEventListener("submit", async function(event) {
+
+    event.preventDefault();
+
+    successMessage.style.display = "none";
+    errorMessage.style.display = "none";
+
+    const name = productName.value.trim();
+
+    const category = productCategory.value;
+
+    const price = Number(productPrice.value);
+
+    const quantity = Number(productQuantity.value);
+
+
+    /* VALIDATION */
+
+    if (!/^[A-Za-z ]+$/.test(name)) {
+
+        showMessage(
+            "error",
+            "Product name must contain only letters and spaces."
+        );
+
+        productName.focus();
+
+        return;
+
+    }
+
+    if (!category) {
+
+        showMessage("error", "Please select a product category.");
+
+        return;
+
+    }
+
+    if (!Number.isFinite(price) || price < 0) {
+
+        showMessage("error", "Please enter a valid product price.");
+
+        return;
+
+    }
+
+    if (!Number.isInteger(quantity) || quantity < 0) {
+
+        showMessage(
+            "error",
+            "Stock quantity must be a non-negative whole number."
+        );
+
+        return;
+
+    }
+
+
+    /* REQUEST DATA */
+
+    const productData = {
+        productName: name,
+        category: category,
+        price: price,
+        quantity: quantity
+    };
+
+
+    try {
+
+        saveBtn.disabled = true;
+
+        saveBtn.innerHTML =
+            '<i class="bi bi-hourglass-split"></i> Saving...';
+
+
+        const response = await fetch(API, {
+
+            method: "POST",
+
+            headers: {
+                "Content-Type": "application/json"
+            },
+
+            body: JSON.stringify(productData)
+
+        });
+
+
+        if (!response.ok) {
+
+            const errorText = await response.text();
+
+            throw new Error(
+                errorText || "Unable to save product."
+            );
+
+        }
+
+
+        const savedProduct = await response.json();
+
+
+        /* DISPLAY GENERATED PRODUCT ID */
+
+        if (savedProduct.productId !== undefined &&
+            savedProduct.productId !== null) {
+
+            productId.value = "Product ID: " + savedProduct.productId;
+
+        } else {
+
+            productId.value = "Saved successfully";
+
+        }
+
+
+        showMessage(
+            "success",
+            "Product saved successfully! Product ID: " +
+            (savedProduct.productId ?? "Generated")
+        );
+
+
+        saveBtn.innerHTML =
+            '<i class="bi bi-check-circle-fill"></i> Saved successfully';
+
+
+    } catch (error) {
+
+        console.error(error);
+
+        showMessage("error", error.message);
+
+        saveBtn.innerHTML =
+            '<i class="bi bi-check2-circle"></i> Save product';
+
+    } finally {
+
+        saveBtn.disabled = false;
+
+    }
+
+});
+
+
+/* CLEAR FORM */
+
+form.addEventListener("reset", function() {
+
+    setTimeout(function() {
+
+        productId.value = "Generated automatically after saving";
+
+        successMessage.style.display = "none";
+
+        errorMessage.style.display = "none";
+
+        saveBtn.innerHTML =
+            '<i class="bi bi-check2-circle"></i> Save product';
+
+        updatePreview();
+
+    }, 0);
+
+});
+
+
+/* INITIAL PREVIEW */
+
+updatePreview();
+
+</script>
+
+</body>
+</html>

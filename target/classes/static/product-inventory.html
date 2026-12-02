@@ -1,0 +1,1215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>StockPilot | Product Inventory</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap');
+
+:root {
+    --bg: #080f1e;
+    --card: #15243a;
+    --cyan: #42d9ed;
+    --text: #edf5ff;
+    --muted: #a6b5c9;
+    --border: rgba(180,210,245,.2);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: 'DM Sans', sans-serif;
+    background:
+        radial-gradient(ellipse at 75% 5%, #253c59 0%, transparent 35%),
+        linear-gradient(135deg, #111d30, #070c18);
+    color: var(--text);
+    min-height: 100vh;
+}
+
+.layout {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* SIDEBAR */
+
+.sidebar {
+    width: 280px;
+    background: linear-gradient(180deg,#263b55,#101a2c);
+    border-right: 1px solid var(--border);
+    padding: 28px 18px;
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    height: 100vh;
+    z-index: 10;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 45px;
+    padding: 0 8px;
+}
+
+.brand-icon {
+    width: 48px;
+    height: 48px;
+    border: 1px solid #42d9ed80;
+    background: #15384b;
+    color: var(--cyan);
+    border-radius: 12px;
+    display: grid;
+    place-items: center;
+    font-size: 24px;
+}
+
+.brand h2 {
+    margin: 0;
+    font-size: 23px;
+    font-weight: 800;
+}
+
+.nav {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.nav a {
+    padding: 16px;
+    color: #bdcadb;
+    text-decoration: none;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    font-weight: 600;
+    transition: .2s;
+}
+
+.nav a i {
+    font-size: 20px;
+}
+
+.nav a:hover,
+.nav a.active {
+    background: linear-gradient(110deg,#405b78,#20334b);
+    border: 1px solid #9fc9e54d;
+    color: white;
+}
+
+.nav a.active i {
+    color: var(--cyan);
+}
+
+.profile {
+    margin-top: auto;
+    padding: 22px 5px 5px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.avatar {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: linear-gradient(145deg,#8ca5bf,#263c55);
+    font-weight: 800;
+}
+
+.profile strong {
+    display: block;
+}
+
+.profile small {
+    color: var(--muted);
+}
+
+/* MAIN */
+
+.main {
+    margin-left: 280px;
+    width: calc(100% - 280px);
+    padding: 38px 42px;
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 28px;
+}
+
+.header h1 {
+    font-size: 34px;
+    margin: 0 0 6px;
+    font-weight: 800;
+}
+
+.header p {
+    margin: 0;
+    color: var(--muted);
+}
+
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.top-select {
+    height: 45px;
+    padding: 0 12px;
+    background: #15243a;
+    border: 1px solid var(--border);
+    color: white;
+    border-radius: 8px;
+}
+
+.btn {
+    height: 45px;
+    padding: 0 17px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    font-family: inherit;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.btn-primary {
+    background: linear-gradient(110deg,#168da7,#164d70);
+    color: white;
+    border-color: #42d9ed80;
+}
+
+.btn-secondary {
+    background: linear-gradient(145deg,#fff,#b8c7d8);
+    color: #15243a;
+}
+
+.btn-dark {
+    background: linear-gradient(110deg,#273c58,#101a2c);
+    color: white;
+    border-color: #42d9ed70;
+}
+
+.btn:hover {
+    filter: brightness(1.12);
+}
+
+/* MAIN CARD */
+
+.inventory-card {
+    background: linear-gradient(145deg,rgba(42,61,87,.96),rgba(13,24,42,.98));
+    border: 1px solid var(--border);
+    border-radius: 15px;
+    padding: 25px;
+    box-shadow: 0 15px 35px #0006,inset 0 1px 1px #ffffff12;
+}
+
+/* FILTERS */
+
+.filter-panel {
+    padding: 20px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: linear-gradient(120deg,#243a55,#111e32);
+    margin-bottom: 22px;
+}
+
+.filter-heading {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 20px;
+    align-items: center;
+}
+
+.filter-heading h3 {
+    margin: 0;
+    font-size: 16px;
+    color: var(--cyan);
+}
+
+.filter-heading small {
+    color: var(--muted);
+}
+
+.filter-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 1.2fr 2fr 1fr;
+    gap: 15px;
+}
+
+.form-group label {
+    display: block;
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.input {
+    width: 100%;
+    height: 48px;
+    padding: 0 13px;
+    background: #0c182a;
+    border: 1px solid #9db4ce75;
+    border-radius: 8px;
+    color: white;
+    font-family: inherit;
+    outline: none;
+}
+
+.input:focus {
+    border-color: var(--cyan);
+    box-shadow: 0 0 0 2px #42d9ed25;
+}
+
+.input::placeholder {
+    color: #9bacc0;
+}
+
+select.input option {
+    background: #15243a;
+    color: white;
+}
+
+.price-filter {
+    display: grid;
+    grid-template-columns: 125px 1fr;
+    gap: 8px;
+}
+
+/* TOOLBAR */
+
+.toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 22px;
+}
+
+.info {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.toolbar-buttons {
+    display: flex;
+    gap: 10px;
+}
+
+/* TABLE */
+
+.table-wrap {
+    overflow-x: auto;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 800px;
+}
+
+thead {
+    background: linear-gradient(120deg,#263c57,#15243a);
+}
+
+th {
+    padding: 17px 15px;
+    text-align: left;
+    font-size: 12px;
+    color: #c7d7e8;
+    text-transform: uppercase;
+    letter-spacing: .5px;
+    white-space: nowrap;
+}
+
+td {
+    padding: 16px 15px;
+    border-top: 1px solid var(--border);
+    font-size: 13px;
+    color: #dbe7f5;
+}
+
+tbody tr {
+    transition: .2s;
+}
+
+tbody tr:hover {
+    background: #42d9ed0c;
+}
+
+.product-cell {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    font-weight: 700;
+}
+
+.product-icon {
+    width: 36px;
+    height: 36px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    background: #15384b;
+    color: var(--cyan);
+    border-radius: 9px;
+}
+
+.category-badge {
+    display: inline-block;
+    padding: 6px 10px;
+    border-radius: 20px;
+    background: #42d9ed18;
+    border: 1px solid #42d9ed40;
+    color: #80e7f2;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.stock-badge {
+    display: inline-block;
+    padding: 7px 11px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 800;
+}
+
+.stock-in {
+    color: #7bf0ba;
+    background: #08784b35;
+    border: 1px solid #32c58a70;
+}
+
+.stock-low {
+    color: #ffd27a;
+    background: #a86c1235;
+    border: 1px solid #d6a13b70;
+}
+
+.stock-out {
+    color: #ff9caa;
+    background: #b82d3b35;
+    border: 1px solid #e45d6970;
+}
+
+/* EMPTY STATE */
+
+.empty-state {
+    text-align: center;
+    padding: 65px 15px;
+    color: var(--muted);
+}
+
+.empty-state i {
+    font-size: 40px;
+    color: var(--cyan);
+    display: block;
+    margin-bottom: 12px;
+}
+
+.empty-state h3 {
+    color: white;
+    margin: 0 0 8px;
+    font-size: 18px;
+}
+
+.empty-state p {
+    margin: 0;
+    font-size: 13px;
+}
+
+#errorMessage {
+    display: none;
+    padding: 12px;
+    margin-bottom: 15px;
+    color: #ffb5bd;
+    border: 1px solid #e45d69;
+    background: #b82d3b30;
+    border-radius: 8px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:1150px) {
+    .filter-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media(max-width:750px) {
+    .sidebar {
+        width: 75px;
+        padding: 20px 8px;
+    }
+
+    .brand {
+        justify-content: center;
+    }
+
+    .brand h2,
+    .nav span,
+    .profile div:last-child {
+        display: none;
+    }
+
+    .nav a {
+        justify-content: center;
+        padding: 15px 5px;
+    }
+
+    .main {
+        margin-left: 75px;
+        width: calc(100% - 75px);
+        padding: 22px 15px;
+    }
+
+    .header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .filter-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .toolbar {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .filter-heading {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+
+@media(max-width:480px) {
+    .header-actions {
+        flex-wrap: wrap;
+    }
+
+    .price-filter {
+        grid-template-columns: 1fr;
+    }
+
+    .toolbar-buttons {
+        flex-wrap: wrap;
+    }
+
+    .inventory-card {
+        padding: 14px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="layout">
+
+<!-- SIDEBAR -->
+
+<aside class="sidebar">
+
+    <div class="brand">
+        <div class="brand-icon">
+            <i class="bi bi-box-seam"></i>
+        </div>
+        <h2>StockPilot</h2>
+    </div>
+
+    <nav class="nav">
+
+        <a href="/index.html">
+            <i class="bi bi-grid"></i>
+            <span>Dashboard</span>
+        </a>
+
+        <a href="/product-inventory.html" class="active">
+            <i class="bi bi-eye"></i>
+            <span>View products</span>
+        </a>
+
+        <a href="/add-product.html">
+            <i class="bi bi-plus-circle"></i>
+            <span>Add product</span>
+        </a>
+
+        <a href="/index.html#inventorySection">
+            <i class="bi bi-pencil-square"></i>
+            <span>Update product</span>
+        </a>
+
+        <a href="/product-inventory.html" class="active">
+            <i class="bi bi-boxes"></i>
+            <span>Product inventory</span>
+        </a>
+
+        <a href="/index.html#inventorySection">
+            <i class="bi bi-trash"></i>
+            <span>Delete products</span>
+        </a>
+
+    </nav>
+
+    <div class="profile">
+        <div class="avatar">P</div>
+        <div>
+            <strong>Inventory Manager</strong>
+            <small>StockPilot User</small>
+        </div>
+    </div>
+
+</aside>
+
+
+<!-- MAIN -->
+
+<main class="main">
+
+    <header class="header">
+
+        <div>
+            <h1>Product inventory</h1>
+            <p>Manage, search and monitor your complete product inventory.</p>
+        </div>
+
+        <div class="header-actions">
+
+            <select id="topLimit" class="top-select">
+                <option value="5">Top 5 Stock</option>
+                <option value="10">Top 10 Stock</option>
+                <option value="20">Top 20 Stock</option>
+            </select>
+
+            <button class="btn btn-secondary" id="topBtn">
+                <i class="bi bi-trophy"></i>
+                View Top
+            </button>
+
+            <button class="btn btn-primary" id="refreshBtn">
+                <i class="bi bi-arrow-clockwise"></i>
+                Refresh
+            </button>
+
+        </div>
+
+    </header>
+
+
+    <section class="inventory-card">
+
+        <!-- FILTERS -->
+
+        <div class="filter-panel">
+
+            <div class="filter-heading">
+
+                <h3>
+                    <i class="bi bi-sliders"></i>
+                    Query Filters
+                </h3>
+
+                <small>Combine name, category, price condition or minimum stock.</small>
+
+            </div>
+
+
+            <div class="filter-grid">
+
+                <div class="form-group">
+
+                    <label for="keyword">Product Name</label>
+
+                    <input
+                        type="text"
+                        id="keyword"
+                        class="input"
+                        placeholder="e.g. Notebook">
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="category">Category</label>
+
+                    <select id="category" class="input">
+
+                        <option value="">All Categories</option>
+                        <option>Grocery</option>
+                        <option>Fruits & Vegetables</option>
+                        <option>Personal Care</option>
+                        <option>Household Cleaning</option>
+                        <option>Electronics</option>
+                        <option>Clothing</option>
+                        <option>Kitchen Items</option>
+                        <option>Stationery</option>
+                        <option>Health & Hygiene</option>
+                        <option>Snacks & Beverages</option>
+
+                    </select>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="priceCondition">Price Condition</label>
+
+                    <div class="price-filter">
+
+                        <select id="priceCondition" class="input">
+
+                            <option value="">Price Filter</option>
+                            <option value="min">Minimum Price</option>
+                            <option value="max">Maximum Price</option>
+                            <option value="exact">Exact Price</option>
+
+                        </select>
+
+                        <input
+                            type="number"
+                            id="priceValue"
+                            class="input"
+                            min="0"
+                            step="0.01"
+                            placeholder="Select filter first"
+                            disabled>
+
+                    </div>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="minQuantity">Minimum Stock</label>
+
+                    <input
+                        type="number"
+                        id="minQuantity"
+                        class="input"
+                        min="0"
+                        step="1"
+                        placeholder="Min Qty">
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div id="errorMessage"></div>
+
+
+        <!-- TOOLBAR -->
+
+        <div class="toolbar">
+
+            <div class="info" id="tableSummary">
+                <i class="bi bi-info-circle"></i>
+                Select filters and click Search Database to load products.
+            </div>
+
+            <div class="toolbar-buttons">
+
+                <button class="btn btn-secondary" id="clearBtn">
+                    <i class="bi bi-x-lg"></i>
+                    Clear
+                </button>
+
+                <button class="btn btn-dark" id="searchBtn">
+                    <i class="bi bi-search"></i>
+                    Search Database
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- TABLE -->
+
+        <div class="table-wrap">
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>Product</th>
+                        <th>Category</th>
+                        <th>Price</th>
+                        <th>Stock</th>
+                        <th>Valuation</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+
+                <tbody id="productRows">
+
+                    <tr>
+                        <td colspan="6">
+
+                            <div class="empty-state">
+                                <i class="bi bi-box-seam"></i>
+                                <h3>No query executed yet</h3>
+                                <p>Select filters and click Search Database or View Top to load products.</p>
+                            </div>
+
+                        </td>
+                    </tr>
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+</main>
+
+</div>
+
+
+<script>
+
+const API = "/api/v1/products";
+
+const rows = document.getElementById("productRows");
+
+const keyword = document.getElementById("keyword");
+const category = document.getElementById("category");
+const priceCondition = document.getElementById("priceCondition");
+const priceValue = document.getElementById("priceValue");
+const minQuantity = document.getElementById("minQuantity");
+
+const errorMessage = document.getElementById("errorMessage");
+const tableSummary = document.getElementById("tableSummary");
+
+let productsCache = [];
+
+
+/* CURRENCY */
+
+function money(value) {
+
+    return "₹" + Number(value || 0).toLocaleString("en-IN", {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+    });
+
+}
+
+
+/* ESCAPE HTML */
+
+function escapeHtml(value) {
+
+    return String(value ?? "").replace(/[&<>"']/g, function(char) {
+
+        return {
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&#39;"
+        }[char];
+
+    });
+
+}
+
+
+/* STOCK STATUS */
+
+function stockStatus(quantity) {
+
+    if (quantity <= 0) {
+        return {
+            text: "Out of stock",
+            className: "stock-out"
+        };
+    }
+
+    if (quantity <= 10) {
+        return {
+            text: "Low stock",
+            className: "stock-low"
+        };
+    }
+
+    return {
+        text: "In stock",
+        className: "stock-in"
+    };
+
+}
+
+
+/* SHOW EMPTY STATE */
+
+function showEmpty(title, description) {
+
+    rows.innerHTML = `
+        <tr>
+            <td colspan="6">
+                <div class="empty-state">
+                    <i class="bi bi-box-seam"></i>
+                    <h3>${escapeHtml(title)}</h3>
+                    <p>${escapeHtml(description)}</p>
+                </div>
+            </td>
+        </tr>
+    `;
+
+}
+
+
+/* RENDER PRODUCTS */
+
+function renderProducts(products) {
+
+    productsCache = products;
+
+    if (!products || products.length === 0) {
+
+        showEmpty(
+            "No products found",
+            "Try changing your filters or add a new product."
+        );
+
+        tableSummary.textContent = "No products found.";
+
+        return;
+
+    }
+
+    rows.innerHTML = products.map(function(product) {
+
+        const status = stockStatus(Number(product.quantity));
+
+        const valuation =
+            Number(product.price) * Number(product.quantity);
+
+        const name = escapeHtml(product.productName);
+        const cat = escapeHtml(product.category);
+
+        const initial = escapeHtml(
+            (product.productName || "P").charAt(0).toUpperCase()
+        );
+
+        return `
+            <tr>
+
+                <td>
+                    <div class="product-cell">
+                        <div class="product-icon">${initial}</div>
+                        <span>${name}</span>
+                    </div>
+                </td>
+
+                <td>
+                    <span class="category-badge">${cat}</span>
+                </td>
+
+                <td>${money(product.price)}</td>
+
+                <td>${Number(product.quantity)}</td>
+
+                <td>${money(valuation)}</td>
+
+                <td>
+                    <span class="stock-badge ${status.className}">
+                        ${status.text}
+                    </span>
+                </td>
+
+            </tr>
+        `;
+
+    }).join("");
+
+    tableSummary.innerHTML =
+        `<i class="bi bi-check-circle"></i> ${products.length} product(s) loaded successfully.`;
+
+}
+
+
+/* REQUEST */
+
+async function request(url) {
+
+    const response = await fetch(url);
+
+    if (!response.ok) {
+
+        const error = await response.text();
+
+        throw new Error(error || "Unable to connect to the server.");
+
+    }
+
+    return response.json();
+
+}
+
+
+/* SEARCH PRODUCTS */
+
+async function searchProducts() {
+
+    errorMessage.style.display = "none";
+
+    const params = new URLSearchParams();
+
+    if (keyword.value.trim()) {
+        params.set("keyword", keyword.value.trim());
+    }
+
+    if (category.value) {
+        params.set("category", category.value);
+    }
+
+    const condition = priceCondition.value;
+    const price = priceValue.value;
+
+    if (condition && price !== "") {
+
+        if (Number(price) < 0 || !Number.isFinite(Number(price))) {
+
+            errorMessage.textContent = "Enter a valid price.";
+            errorMessage.style.display = "block";
+            return;
+
+        }
+
+        if (condition === "min") {
+            params.set("minPrice", price);
+        }
+
+        if (condition === "max") {
+            params.set("maxPrice", price);
+        }
+
+        if (condition === "exact") {
+            params.set("exactPrice", price);
+        }
+
+    } else if (condition && price === "") {
+
+        errorMessage.textContent = "Enter a price value.";
+        errorMessage.style.display = "block";
+        return;
+
+    }
+
+    if (minQuantity.value !== "") {
+
+        if (!Number.isInteger(Number(minQuantity.value)) ||
+            Number(minQuantity.value) < 0) {
+
+            errorMessage.textContent = "Minimum stock must be a whole number greater than or equal to zero.";
+            errorMessage.style.display = "block";
+            return;
+
+        }
+
+        params.set("minQuantity", minQuantity.value);
+
+    }
+
+    const url = API + "/search?" + params.toString();
+
+    tableSummary.textContent = "Searching database...";
+
+    try {
+
+        const products = await request(url);
+
+        renderProducts(products);
+
+    } catch (error) {
+
+        console.error(error);
+
+        errorMessage.textContent = error.message;
+        errorMessage.style.display = "block";
+
+        tableSummary.textContent = "Unable to load products.";
+
+    }
+
+}
+
+
+/* LOAD ALL PRODUCTS */
+
+async function loadAll() {
+
+    errorMessage.style.display = "none";
+
+    tableSummary.textContent = "Loading products...";
+
+    try {
+
+        const products = await request(API);
+
+        renderProducts(products);
+
+    } catch (error) {
+
+        console.error(error);
+
+        errorMessage.textContent = error.message;
+        errorMessage.style.display = "block";
+
+        showEmpty(
+            "Unable to load products",
+            "Check that your Spring Boot application and MySQL database are running."
+        );
+
+        tableSummary.textContent = "Connection failed.";
+
+    }
+
+}
+
+
+/* TOP STOCK */
+
+async function loadTopStock() {
+
+    errorMessage.style.display = "none";
+
+    const limit = document.getElementById("topLimit").value;
+
+    tableSummary.textContent = "Loading top stock products...";
+
+    try {
+
+        const products = await request(
+            API + "/reports/top-stock?limit=" + limit
+        );
+
+        renderProducts(products);
+
+        tableSummary.innerHTML =
+            `<i class="bi bi-trophy"></i> Showing top ${products.length} products by stock quantity.`;
+
+    } catch (error) {
+
+        console.error(error);
+
+        errorMessage.textContent = error.message;
+        errorMessage.style.display = "block";
+
+        tableSummary.textContent = "Unable to load top stock products.";
+
+    }
+
+}
+
+
+/* PRICE FILTER */
+
+priceCondition.addEventListener("change", function() {
+
+    priceValue.disabled = !priceCondition.value;
+
+    priceValue.value = "";
+
+    if (priceCondition.value === "min") {
+        priceValue.placeholder = "Minimum price";
+    } else if (priceCondition.value === "max") {
+        priceValue.placeholder = "Maximum price";
+    } else if (priceCondition.value === "exact") {
+        priceValue.placeholder = "Exact price";
+    } else {
+        priceValue.placeholder = "Select filter first";
+    }
+
+});
+
+
+/* BUTTON EVENTS */
+
+document.getElementById("searchBtn").addEventListener(
+    "click",
+    searchProducts
+);
+
+document.getElementById("refreshBtn").addEventListener(
+    "click",
+    loadAll
+);
+
+document.getElementById("topBtn").addEventListener(
+    "click",
+    loadTopStock
+);
+
+
+/* CLEAR FILTERS */
+
+document.getElementById("clearBtn").addEventListener("click", function() {
+
+    keyword.value = "";
+    category.value = "";
+    priceCondition.value = "";
+    priceValue.value = "";
+    priceValue.disabled = true;
+    priceValue.placeholder = "Select filter first";
+    minQuantity.value = "";
+
+    errorMessage.style.display = "none";
+
+    loadAll();
+
+});
+
+
+/* ENTER KEY SEARCH */
+
+[
+    keyword,
+    priceValue,
+    minQuantity
+].forEach(function(input) {
+
+    input.addEventListener("keydown", function(event) {
+
+        if (event.key === "Enter") {
+            searchProducts();
+        }
+
+    });
+
+});
+
+</script>
+
+</body>
+</html>

@@ -267,11 +267,15 @@ function renderFilteredTable(searchId, catId, tbodyId, mode, statusId = null) {
 function resetInventoryPrompt() {
     inventoryHasQueried = false;
     lastInventoryAction = null;
-    $('advResultLabel').textContent = 'Select filters and click Search Database or View Top to load products.';
+    $('advResultLabel').innerHTML = '<i class="bi bi-info-circle me-1"></i> Select filters and click Search Database or View Top to load products.';
     $('tbodyInventory').innerHTML = `
         <tr>
-            <td colspan="6" class="text-center py-4 text-muted">
-                Select filters and click Search Database or View Top to load products.
+            <td colspan="6" class="inventory-empty-cell">
+                <div class="empty-state-box">
+                    <i class="bi bi-database-search"></i>
+                    <div class="empty-state-title">No query executed yet</div>
+                    <div class="empty-state-sub">Select filters and click Search Database or View Top to load products.</div>
+                </div>
             </td>
         </tr>`;
 }
