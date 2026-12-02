@@ -7,7 +7,7 @@
 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
-    <link href="/css/style.css?v=16" rel="stylesheet">
+    <link href="/css/style.css?v=24" rel="stylesheet">
 </head>
 
 <body>
@@ -18,7 +18,7 @@
     <aside class="sidebar">
         <div class="brand">
             <div class="brand-mark"><i class="bi bi-box-seam"></i></div>
-            <span>StockPilot</span>
+            <span>PMS_18</span>
         </div>
 
         <nav class="side-nav">
@@ -52,7 +52,7 @@
                 <div class="user-avatar">P</div>
                 <div>
                     <div class="user-name">Pandu</div>
-                    <div class="user-role">Inventory manager</div>
+                    <div class="user-role">Product manager</div>
                 </div>
             </div>
         </div>
@@ -72,7 +72,6 @@
                 </div>
             </div>
 
-            <!-- 4 KPI CARDS WITH COLORED LEFT ACCENT BORDERS -->
             <div class="kpi-grid">
                 <article class="kpi-card border-teal" id="cardTotalProducts">
                     <div class="kpi-label">Total products</div>
@@ -99,9 +98,7 @@
                 </article>
             </div>
 
-            <!-- CHARTS ROW -->
             <div class="charts-grid">
-                <!-- Category Bar Chart -->
                 <div class="panel-card">
                     <h3 class="panel-title">Units in stock by category</h3>
                     <div class="bar-chart-wrap" id="categoryBarChart">
@@ -109,7 +106,6 @@
                     </div>
                 </div>
 
-                <!-- Stock Health Donut Chart -->
                 <div class="panel-card">
                     <h3 class="panel-title">Stock health</h3>
                     <div class="donut-wrap">
@@ -128,7 +124,6 @@
                 </div>
             </div>
 
-            <!-- BOTTOM LISTS ROW -->
             <div class="bottom-lists-grid">
                 <div class="panel-card">
                     <h3 class="panel-title">Needs restocking</h3>
@@ -199,7 +194,6 @@
             </div>
 
             <div class="add-studio-grid">
-                <!-- LEFT: PRODUCT FORM CARD -->
                 <div class="table-card add-form-card">
                     <div class="add-card-top">
                         <div class="modal-icon-badge">
@@ -223,7 +217,7 @@
                                        required
                                        placeholder="e.g. Wireless Mouse">
                             </div>
-                            <small class="text-muted" style="font-size: 13.5px;">.</small>
+                            <small class="text-muted" style="font-size: 13.5px;"></small>
                         </div>
 
                         <div class="mb-3">
@@ -273,7 +267,6 @@
                     </form>
                 </div>
 
-                <!-- RIGHT: LIVE ROW PREVIEW & QUICK GUIDE -->
                 <aside class="d-flex flex-column gap-4">
                     <div class="panel-card add-preview-panel">
                         <div class="d-flex justify-content-between align-items-center mb-3">
@@ -354,13 +347,13 @@
         </section>
 
         <!-- =========================================================
-             VIEW 4: PRODUCT INVENTORY (Professional Query Studio)
+             VIEW 4: PRODUCT INVENTORY (Step-by-Step Filter Flow)
              ========================================================= -->
         <section id="view-inventory" class="page-view">
             <div class="page-header inventory-header">
                 <div>
                     <h1>Product inventory</h1>
-                    <p>Select filters and click Search Database or View Top to load products.</p>
+                    <p>Select a filter option, enter your value, and click Search to view product details.</p>
                 </div>
                 <div class="inventory-toolbar">
                     <div class="top-stock-group">
@@ -380,96 +373,180 @@
             </div>
 
             <div class="table-card inventory-card">
-                <!-- QUERY FILTER PANEL -->
-                <div class="query-panel mb-4">
+                <!-- STEP 1: 4 FILTER BUTTONS -->
+                <div class="filter-launcher" id="filterLauncher">
                     <div class="query-panel-head">
-                        <span class="query-badge"><i class="bi bi-sliders2 me-1"></i> Query Filters</span>
-                        <span class="query-hint">Combine name, category, price condition, or minimum stock</span>
+                        <span class="query-badge"><i class="bi bi-sliders2 me-1"></i> Filter Options</span>
+                        <span class="query-hint"></span>
                     </div>
 
-                    <div class="adv-grid">
-                        <div class="query-field">
-                            <label class="form-label query-label" for="advKeyword">Product Name</label>
-                            <input id="advKeyword" class="form-control" pattern="[A-Za-z\s]*" placeholder="e.g. Notebook">
-                        </div>
+                    <div class="launcher-grid">
+                        <button type="button" class="launcher-card" id="btnOpenNamePanel" data-panel="name">
+                            <div class="launcher-icon"><i class="bi bi-tag"></i></div>
+                            <div class="launcher-text">
+                                <div class="launcher-title">Product Name</div>
+                                <div class="launcher-sub">Search by product name</div>
+                            </div>
+                            <i class="bi bi-arrow-right-short launcher-arrow"></i>
+                        </button>
 
-                        <div class="query-field">
-                            <label class="form-label query-label" for="advCategory">Category</label>
-                            <select id="advCategory" class="form-select">
-                                <option value="">All Categories</option>
-                                <option value="Grocery">Grocery</option>
-                                <option value="Fruits & Vegetables">Fruits & Vegetables</option>
-                                <option value="Personal Care">Personal Care</option>
-                                <option value="Household Cleaning">Household Cleaning</option>
-                                <option value="Electronics">Electronics</option>
-                                <option value="Clothing">Clothing</option>
-                                <option value="Kitchen Items">Kitchen Items</option>
-                                <option value="Stationery">Stationery</option>
-                                <option value="Health & Hygiene">Health & Hygiene</option>
-                                <option value="Snacks & Beverages">Snacks & Beverages</option>
-                            </select>
-                        </div>
+                        <button type="button" class="launcher-card" id="btnOpenCategoryPanel" data-panel="category">
+                            <div class="launcher-icon"><i class="bi bi-grid"></i></div>
+                            <div class="launcher-text">
+                                <div class="launcher-title">Categories</div>
+                                <div class="launcher-sub">Filter by product category</div>
+                            </div>
+                            <i class="bi bi-arrow-right-short launcher-arrow"></i>
+                        </button>
 
-                        <div class="query-field">
-                            <label class="form-label query-label" for="advPriceType">Price Condition</label>
-                            <div class="input-group">
-                                <select id="advPriceType" class="form-select price-type-select" aria-label="Price filter condition">
-                                    <option value="">Price Filter</option>
-                                    <option value="minPrice">Min Price (₹)</option>
-                                    <option value="maxPrice">Max Price (₹)</option>
-                                    <option value="exactPrice">Exact Price (₹)</option>
-                                </select>
-                                <input id="advPriceValue" type="number" min="0" step="0.01" class="form-control" placeholder="Select filter first" disabled>
+                        <button type="button" class="launcher-card" id="btnOpenPricePanel" data-panel="price">
+                            <div class="launcher-icon"><i class="bi bi-currency-rupee"></i></div>
+                            <div class="launcher-text">
+                                <div class="launcher-title">Price Condition</div>
+                                <div class="launcher-sub">Min, max, or exact price (₹)</div>
+                            </div>
+                            <i class="bi bi-arrow-right-short launcher-arrow"></i>
+                        </button>
+
+                        <button type="button" class="launcher-card" id="btnOpenStockPanel" data-panel="stock">
+                            <div class="launcher-icon"><i class="bi bi-box-seam"></i></div>
+                            <div class="launcher-text">
+                                <div class="launcher-title">Minimum Stock</div>
+                                <div class="launcher-sub">Filter by minimum units</div>
+                            </div>
+                            <i class="bi bi-arrow-right-short launcher-arrow"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- STEP 2: SELECTED FILTER INPUT SCREEN (Hidden until a filter button is clicked) -->
+                <div class="filter-workspace" id="filterWorkspace" hidden>
+                    <div class="workspace-topbar">
+                        <button type="button" class="btn btn-back-menu" id="btnBackToFilters">
+                            <i class="bi bi-arrow-left me-1"></i> Back to 4 Filters
+                        </button>
+                        <div class="workspace-active-tag" id="workspaceActiveLabel">
+                            <i class="bi bi-funnel-fill me-1"></i> Active Filter
+                        </div>
+                    </div>
+
+                    <!-- 1. PRODUCT NAME -->
+                    <div class="sub-filter-panel" id="panel-name" hidden>
+                        <h4 class="sub-panel-heading">Enter Product Name</h4>
+                        <p class="sub-panel-desc">Type the product name and click Search to show product details.</p>
+                        <div class="sub-panel-row">
+                            <div class="sub-panel-control">
+                                <label class="form-label query-label" for="advKeyword">Product Name</label>
+                                <input id="advKeyword" class="form-control" pattern="[A-Za-z\s]*" placeholder="e.g. Notebook">
+                            </div>
+                            <div class="sub-panel-btns">
+                                <button type="button" class="btn btn-light border px-3" data-clear-panel="name">Clear</button>
+                                <button type="button" class="btn btn-query-dark px-4" data-search-panel="name">
+                                    <i class="bi bi-search me-1"></i> Search
+                                </button>
                             </div>
                         </div>
+                    </div>
 
-                        <div class="query-field">
-                            <label class="form-label query-label" for="advMinQty">Minimum Stock</label>
-                            <input id="advMinQty" type="number" min="0" step="1" class="form-control" placeholder="Min Qty">
+                    <!-- 2. CATEGORIES -->
+                    <div class="sub-filter-panel" id="panel-category" hidden>
+                        <h4 class="sub-panel-heading">Select Category</h4>
+                        <p class="sub-panel-desc">Choose a category and click Search to show product details.</p>
+                        <div class="sub-panel-row">
+                            <div class="sub-panel-control">
+                                <label class="form-label query-label" for="advCategory">Category</label>
+                                <select id="advCategory" class="form-select">
+                                    <option value="">Select Category</option>
+                                    <option value="Grocery">Grocery</option>
+                                    <option value="Fruits & Vegetables">Fruits & Vegetables</option>
+                                    <option value="Personal Care">Personal Care</option>
+                                    <option value="Household Cleaning">Household Cleaning</option>
+                                    <option value="Electronics">Electronics</option>
+                                    <option value="Clothing">Clothing</option>
+                                    <option value="Kitchen Items">Kitchen Items</option>
+                                    <option value="Stationery">Stationery</option>
+                                    <option value="Health & Hygiene">Health & Hygiene</option>
+                                    <option value="Snacks & Beverages">Snacks & Beverages</option>
+                                </select>
+                            </div>
+                            <div class="sub-panel-btns">
+                                <button type="button" class="btn btn-light border px-3" data-clear-panel="category">Clear</button>
+                                <button type="button" class="btn btn-query-dark px-4" data-search-panel="category">
+                                    <i class="bi bi-search me-1"></i> Search
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 3. PRICE CONDITION -->
+                    <div class="sub-filter-panel" id="panel-price" hidden>
+                        <h4 class="sub-panel-heading">Enter Price Condition</h4>
+                        <p class="sub-panel-desc">Choose Min, Max, or Exact price, enter the ₹ amount, and click Search.</p>
+                        <div class="sub-panel-row">
+                            <div class="sub-panel-control">
+                                <label class="form-label query-label" for="advPriceType">Price Condition</label>
+                                <div class="input-group">
+                                    <select id="advPriceType" class="form-select price-type-select" aria-label="Price filter condition">
+                                        <option value="">Price Filter</option>
+                                        <option value="minPrice">Min Price (₹)</option>
+                                        <option value="maxPrice">Max Price (₹)</option>
+                                        <option value="exactPrice">Exact Price (₹)</option>
+                                    </select>
+                                    <input id="advPriceValue" type="number" min="0" step="0.01" class="form-control" placeholder="Select filter first" disabled>
+                                </div>
+                            </div>
+                            <div class="sub-panel-btns">
+                                <button type="button" class="btn btn-light border px-3" data-clear-panel="price">Clear</button>
+                                <button type="button" class="btn btn-query-dark px-4" data-search-panel="price">
+                                    <i class="bi bi-search me-1"></i> Search
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 4. MINIMUM STOCK -->
+                    <div class="sub-filter-panel" id="panel-stock" hidden>
+                        <h4 class="sub-panel-heading">Enter Minimum Stock</h4>
+                        <p class="sub-panel-desc">Enter the minimum units in stock and click Search to show product details.</p>
+                        <div class="sub-panel-row">
+                            <div class="sub-panel-control">
+                                <label class="form-label query-label" for="advMinQty">Minimum Stock</label>
+                                <input id="advMinQty" type="number" min="0" step="1" class="form-control" placeholder="Min Qty">
+                            </div>
+                            <div class="sub-panel-btns">
+                                <button type="button" class="btn btn-light border px-3" data-clear-panel="stock">Clear</button>
+                                <button type="button" class="btn btn-query-dark px-4" data-search-panel="stock">
+                                    <i class="bi bi-search me-1"></i> Search
+                                </button>
+                            </div>
                         </div>
                     </div>
                 </div>
 
-                <!-- STATUS & ACTION BAR -->
-                <div class="inventory-action-row">
-                    <div class="inventory-status-text" id="advResultLabel">
-                        <i class="bi bi-info-circle me-1"></i> Select filters and click Search Database or View Top to load products.
-                    </div>
-                    <div class="d-flex gap-2 flex-shrink-0">
+                <!-- STEP 3: PRODUCT DETAILS TABLE (Hidden until Search is clicked) -->
+                <div class="inventory-results-wrap" id="inventoryResultsWrap" hidden>
+                    <div class="inventory-action-row">
+                        <div class="inventory-status-text" id="advResultLabel"></div>
                         <button type="button" class="btn btn-light border px-4" id="btnAdvClear">
-                            <i class="bi bi-x-lg me-1"></i> Clear
-                        </button>
-                        <button type="button" class="btn btn-query-dark px-4" id="btnAdvSearch">
-                            <i class="bi bi-search me-1"></i> Search Database
+                            <i class="bi bi-x-lg me-1"></i> Reset Search
                         </button>
                     </div>
-                </div>
 
-                <!-- RESULTS TABLE -->
-                <div class="table-responsive">
-                    <table class="table stock-table inventory-table align-middle">
-                        <thead>
-                            <tr>
-                                <th>Product</th>
-                                <th>Category</th>
-                                <th>Price</th>
-                                <th>Stock</th>
-                                <th>Valuation</th>
-                                <th>Status</th>
-                            </tr>
-                        </thead>
-                        <tbody id="tbodyInventory">
-                            <tr>
-                                <td colspan="6" class="inventory-empty-cell">
-                                    <div class="empty-state-box">
-                                        <i class="bi bi-database-search"></i>
-                                        <div class="empty-state-title">No query executed yet</div>
-                                        <div class="empty-state-sub">Select filters and click Search Database or View Top to load products.</div>
-                                    </div>
-                                </td>
-                            </tr>
-                        </tbody>
-                    </table>
+                    <div class="table-responsive">
+                        <table class="table stock-table inventory-table align-middle">
+                            <thead>
+                                <tr>
+                                    <th>Product</th>
+                                    <th>Category</th>
+                                    <th>Price</th>
+                                    <th>Stock</th>
+                                    <th>Valuation</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tbodyInventory"></tbody>
+                        </table>
+                    </div>
                 </div>
             </div>
         </section>
@@ -625,7 +702,7 @@
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-<script src="/js/app.js?v=16"></script>
+<script src="/js/app.js?v=24"></script>
 
 </body>
 </html>

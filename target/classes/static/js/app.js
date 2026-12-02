@@ -2,6 +2,7 @@ const API = '/api/v1/products';
 let productsCache = [];
 let inventoryHasQueried = false;
 let lastInventoryAction = null; // 'search' | 'top' | null
+let activeFilterKey = null;
 
 const modal = new bootstrap.Modal(document.getElementById('productModal'));
 const toast = new bootstrap.Toast(document.getElementById('appToast'), { delay: 3000 });
@@ -264,24 +265,17 @@ function renderFilteredTable(searchId, catId, tbodyId, mode, statusId = null) {
         : `<tr><td colspan="${cols}" class="text-center py-4 text-muted">No matching products found.</td></tr>`;
 }
 
-function resetInventoryPrompt() {
+function hideInventoryResults() {
     inventoryHasQueried = false;
     lastInventoryAction = null;
-    $('advResultLabel').innerHTML = '<i class="bi bi-info-circle me-1"></i> Select filters and click Search Database or View Top to load products.';
-    $('tbodyInventory').innerHTML = `
-        <tr>
-            <td colspan="6" class="inventory-empty-cell">
-                <div class="empty-state-box">
-                    <i class="bi bi-database-search"></i>
-                    <div class="empty-state-title">No query executed yet</div>
-                    <div class="empty-state-sub">Select filters and click Search Database or View Top to load products.</div>
-                </div>
-            </td>
-        </tr>`;
+    $('inventoryResultsWrap').hidden = true;
+    $('tbodyInventory').innerHTML = '';
+    $('advResultLabel').textContent = '';
 }
 
 function renderInventoryTable(list) {
     inventoryHasQueried = true;
+    $('inventoryResultsWrap').hidden = false;
     $('advResultLabel').textContent = `Showing ${list.length} product${list.length === 1 ? '' : 's'}`;
     $('tbodyInventory').innerHTML = list.length
         ? list.map((p, idx) => buildProductRow(p, idx, 'inventory')).join('')
@@ -294,9 +288,6 @@ function refreshAllViews() {
     renderFilteredTable('searchReadonly', 'catReadonly', 'tbodyReadonly', 'readonly', 'statusReadonly');
     renderFilteredTable('searchEdit', 'catEdit', 'tbodyEdit', 'edit');
     renderFilteredTable('searchDelete', 'catDelete', 'tbodyDelete', 'delete');
-    if (!inventoryHasQueried) {
-        resetInventoryPrompt();
-    }
 }
 
 /* ================= INPUT VALIDATION (LETTERS & SPACES ONLY) ================= */
@@ -514,7 +505,92 @@ $('catEdit').addEventListener('change', () => renderFilteredTable('searchEdit', 
 $('searchDelete').addEventListener('input', () => renderFilteredTable('searchDelete', 'catDelete', 'tbodyDelete', 'delete'));
 $('catDelete').addEventListener('change', () => renderFilteredTable('searchDelete', 'catDelete', 'tbodyDelete', 'delete'));
 
-/* Enable price input only after selecting Min, Max, or Exact Price */
+/* ================= DEDICATED FILTER SUB-PANELS ================= */
+
+const FILTER_PANELS = {
+    name: {
+        btnId: 'btnOpenNamePanel',
+        panelId: 'panel-name',
+        label: 'Product Name Interface',
+        focusId: 'advKeyword'
+    },
+    category: {
+        btnId: 'btnOpenCategoryPanel',
+        panelId: 'panel-category',
+        label: 'Categories Interface',
+        focusId: 'advCategory'
+    },
+    price: {
+        btnId: 'btnOpenPricePanel',
+        panelId: 'panel-price',
+        label: 'Price Condition Interface',
+        focusId: 'advPriceType'
+    },
+    stock: {
+        btnId: 'btnOpenStockPanel',
+        panelId: 'panel-stock',
+        label: 'Minimum Stock Interface',
+        focusId: 'advMinQty'
+    }
+};
+
+function openFilterPanel(key) {
+    const cfg = FILTER_PANELS[key];
+    if (!cfg) return;
+
+    activeFilterKey = key;
+    $('filterLauncher').hidden = true;
+    $('filterWorkspace').hidden = false;
+    $('workspaceActiveLabel').innerHTML = `<i class="bi bi-funnel-fill me-1"></i> ${cfg.label}`;
+
+    Object.keys(FILTER_PANELS).forEach(k => {
+        $(FILTER_PANELS[k].panelId).hidden = k !== key;
+    });
+
+    hideInventoryResults();
+    $(cfg.focusId)?.focus();
+}
+
+function showFilterLauncher() {
+    activeFilterKey = null;
+    $('filterWorkspace').hidden = true;
+    $('filterLauncher').hidden = false;
+    Object.keys(FILTER_PANELS).forEach(k => {
+        $(FILTER_PANELS[k].panelId).hidden = true;
+    });
+    hideInventoryResults();
+}
+
+function clearPanelInput(key) {
+    if (key === 'name') {
+        $('advKeyword').value = '';
+    } else if (key === 'category') {
+        $('advCategory').value = '';
+    } else if (key === 'price') {
+        $('advPriceType').value = '';
+        $('advPriceValue').value = '';
+        $('advPriceValue').disabled = true;
+        $('advPriceValue').placeholder = 'Select filter first';
+    } else if (key === 'stock') {
+        $('advMinQty').value = '';
+    }
+    hideInventoryResults();
+}
+
+Object.keys(FILTER_PANELS).forEach(key => {
+    $(FILTER_PANELS[key].btnId).addEventListener('click', () => openFilterPanel(key));
+});
+
+document.querySelectorAll('[data-clear-panel]').forEach(btn => {
+    btn.addEventListener('click', () => clearPanelInput(btn.dataset.clearPanel));
+});
+
+document.querySelectorAll('[data-search-panel]').forEach(btn => {
+    btn.addEventListener('click', () => runInventorySearch(false));
+});
+
+$('btnBackToFilters').addEventListener('click', showFilterLauncher);
+
 $('advPriceType').addEventListener('change', () => {
     const type = $('advPriceType').value;
     const valInput = $('advPriceValue');
@@ -540,7 +616,7 @@ async function runInventorySearch(showToast = false) {
     const minQty = $('advMinQty').value.trim();
 
     if (!kw && !cat && !(priceType && priceVal !== '') && minQty === '') {
-        notify('Select filters and click Search Database or View Top to load products.');
+        notify('Enter a value first and click Search.');
         return;
     }
 
@@ -570,13 +646,9 @@ async function runTopStock(showToast = true) {
     }
 }
 
-$('btnAdvSearch').addEventListener('click', () => runInventorySearch(false));
-
 $('btnAdvClear').addEventListener('click', () => {
-    ['advKeyword', 'advCategory', 'advPriceType', 'advPriceValue', 'advMinQty'].forEach(id => $(id).value = '');
-    $('advPriceValue').disabled = true;
-    $('advPriceValue').placeholder = 'Select filter first';
-    resetInventoryPrompt();
+    if (activeFilterKey) clearPanelInput(activeFilterKey);
+    else hideInventoryResults();
 });
 
 $('btnTopStock').addEventListener('click', () => runTopStock(true));
@@ -588,7 +660,6 @@ $('btnRefreshInventory').addEventListener('click', async () => {
     } else if (inventoryHasQueried && lastInventoryAction === 'search') {
         await runInventorySearch(true);
     } else {
-        resetInventoryPrompt();
         notify('Inventory refreshed.');
     }
 });
