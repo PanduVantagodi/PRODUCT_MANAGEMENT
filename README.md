@@ -32,11 +32,7 @@ Open MySQL Workbench, connect to your local server and execute:
 CREATE DATABASE product_management_db;
 ```
 
-The application uses `root` / `root` by default. If your MySQL password is different, edit `src/main/resources/application.properties` and replace:
-```properties
-spring.datasource.username=root
-spring.datasource.password=root
-```
+The application uses environment variables (`DB_URL`, `DB_USERNAME`, `DB_PASSWORD`) and defaults to `root` with an empty password locally. Set `DB_PASSWORD` in your environment (or Run Configuration in STS) before starting, or copy `.env.example` for reference.
 Hibernate creates/updates the `products` table automatically at application startup.
 
 ## 3. Import the project into Spring Tool Suite
@@ -125,6 +121,20 @@ src/main/resources/
 - **Unknown database:** create `product_management_db` in Workbench and restart.
 - **Dashboard says backend unavailable:** make sure the Spring Boot app is running and visit the dashboard using `http://localhost:8080`.
 - **Bootstrap icons/styles do not load:** the page uses Bootstrap CDN links, so ensure your computer has internet access. Core backend functionality and forms remain local.
+
+## Cloud Deployment (Render + Free Cloud MySQL)
+
+This repository includes a `Dockerfile`, `render.yaml`, and `/actuator/health` endpoint ready for Render.
+
+1. **Create a free MySQL database** on [Aiven](https://aiven.io/) or [TiDB Cloud](https://tidbcloud.com/).
+2. **Create a Web Service on [Render](https://render.com/)**:
+   - Connect `PanduVantagodi/PRODUCT_MANAGEMENT` (branch `main`).
+   - Runtime: **Docker** (auto-detected from `Dockerfile`), Health Check Path: `/actuator/health`.
+   - Set environment variables:
+     - `DB_URL`: `jdbc:mysql://<HOST>:<PORT>/<DB_NAME>?sslMode=REQUIRED&serverTimezone=Asia/Kolkata`
+     - `DB_USERNAME`: your cloud MySQL username
+     - `DB_PASSWORD`: your cloud MySQL password
+3. Deploy and open your `https://<service>.onrender.com` URL.
 
 ## Notes
 This is a learning/mini-project starter. Before production deployment, configure secrets outside source control, add authentication/authorization, and use database migrations/backups.
