@@ -1,0 +1,10 @@
+target/
+.git/
+.gitignore
+.settings/
+.classpath
+.project
+.vscode/
+.idea/
+.env
+*.md
