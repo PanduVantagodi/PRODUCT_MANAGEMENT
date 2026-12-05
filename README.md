@@ -140,15 +140,19 @@ This repository includes a `Dockerfile`, `render.yaml`, and `/actuator/health` e
 This is a learning/mini-project starter. Before production deployment, configure secrets outside source control, add authentication/authorization, and use database migrations/backups.
 
 ##DashBoard
+
 <img width="1862" height="910" alt="DashBoard" src="https://github.com/user-attachments/assets/e086f368-cf73-494e-be6f-4db033061883" />
 
 ##View Products
+
 <img width="1852" height="900" alt="View" src="https://github.com/user-attachments/assets/8e1e3eb8-92c8-44bb-adaa-23b3cac8f01c" />
 
 ##Add Products
+
 <img width="1867" height="907" alt="ADD" src="https://github.com/user-attachments/assets/9adb28f0-6c4c-4ec2-840c-44a1bea7883a" />
 
 ##Product Inventory
+
 <img width="1870" height="902" alt="Product" src="https://github.com/user-attachments/assets/98f573fe-6f68-4ed6-a07c-a54477c4cf9e" />
 
 ##Deploy URL
